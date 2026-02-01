@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Waiting for You, Jyoti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffd6e0, #ffe9f0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        max-width: 340px;
+        text-align: center;
+        animation: fadeIn 2s ease;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4f7a;
+        margin-bottom: 8px;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.5;
+        color: #444;
+    }
+
+    .heart {
+        font-size: 48px;
+        animation: beat 1s infinite;
+        margin: 12px 0;
+    }
+
+    .countdown {
+        margin-top: 15px;
+        font-size: 16px;
+        color: #666;
+        font-style: italic;
+    }
+
+    .btn {
+        margin-top: 18px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 30px;
+        background: #ff5c8a;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(255,92,138,0.4);
+    }
+
+    .btn:active {
+        transform: scale(0.96);
+    }
+
+    .message {
+        display: none;
+        margin-top: 15px;
+        font-size: 16px;
+        color: #555;
+        animation: fadeIn 1s ease;
+    }
+
+    .footer {
+        margin-top: 18px;
+        font-size: 14px;
+        color: #888;
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Soft background music -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_3b2c6b07b3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Hey Jyoti Joshi ❤️</h1>
+
+    <p>
+        You asked me to wait,<br>
+        so here I am… quietly waiting 🌸
+    </p>
+
+    <div class="heart">💖</div>
+
+    <p>
+        No pressure.<br>
+        No complaints.<br>
+        Just patience, care,<br>
+        and a little hope.
+    </p>
+
+    <div class="countdown" id="timer"></div>
+
+    <button class="btn" onclick="showMessage()">Message for You 💌</button>
+
+    <div class="message" id="hiddenMsg">
+        Jyoti,<br><br>
+        I don’t know how long this wait will be,<br>
+        but I do know one thing —<br>
+        you’re worth every second. 🌷<br><br>
+        Take your time.<br>
+        I’m right here.
+    </div>
+
+    <div class="footer">
+        Whenever you’re ready 🤍
+    </div>
+</div>
+
+<script>
+    // 🎶 Play music after first tap (mobile safe)
+    document.body.addEventListener('click', () => {
+        document.getElementById('bgMusic').play();
+    }, { once: true });
+
+    // 💌 Show hidden message
+    function showMessage() {
+        document.getElementById("hiddenMsg").style.display = "block";
+    }
+
+    // ⏳ Timer starting from 10:30 PM
+    function updateTimer() {
+        const now = new Date();
+        const start = new Date();
+
+        start.setHours(22, 30, 0, 0); // 10:30 PM today
+
+        // If current time is before 10:30 PM, use yesterday
+        if (now < start) {
+            start.setDate(start.getDate() - 1);
+        }
+
+        const diff = now - start;
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("timer").innerText =
+            `Waiting since 10:30 PM ⏳ ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 💕 Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 500);
+</script>
+
+</body>
+</html>
